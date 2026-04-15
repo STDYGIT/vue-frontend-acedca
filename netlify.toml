@@ -1,0 +1,5 @@
+[build]
+  # This tells Netlify what command to run
+  command = "npm run build"
+  # This tells Netlify which folder contains the final HTML files
+  publish = "dist"

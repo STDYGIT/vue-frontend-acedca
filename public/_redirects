@@ -1,0 +1,6 @@
+# API Proxy matching Vite's local proxy logic
+# This proxies frontend requests securely via Netlify's backend so you avoid "Mixed Content" HTTP/HTTPS blocks!
+/api/*  http://13.53.41.236/api/:splat  200!
+
+# SPA Routing Catch-All (Prevents 404s when hard-refreshing on Vue Router pages)
+/* /index.html 200
