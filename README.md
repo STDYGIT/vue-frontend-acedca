@@ -82,5 +82,8 @@ This enables flawless HTTPS → HTTP communication securely with ZERO CORS issue
    - `VITE_GOOGLE_CLIENT_ID`
    - `VITE_SUPABASE_URL`
    - `VITE_SUPABASE_KEY`
+   - `Client_Secret`
+   - `VITE_BACKEND_SERVER_TARGET`
+   - `VITE_API_BASE_URL`
 4. **CRITICAL:** Do *not* add any API URLs here. Leave the API Base URL blank. The `_redirects` file handles all the network routing.
 5. Click deploy!

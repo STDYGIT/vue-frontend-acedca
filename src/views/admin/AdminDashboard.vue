@@ -110,7 +110,7 @@
                 <th>Upload Date</th>
               </tr>
             </thead>
-            <tbody>
+            <tbody>theme
               <tr v-for="r in stats.recent_activity" :key="r.id">
                 <td>
                   <div class="table-main-cell">
