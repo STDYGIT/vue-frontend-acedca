@@ -2,8 +2,6 @@ import { defineStore } from 'pinia'
 import { ref, computed } from 'vue'
 import axios from 'axios'
 
-const API = import.meta.env.VITE_API_BASE_URL || ''
-
 export const useResourceStore = defineStore('resources', () => {
   const resources = ref([])
   const loading = ref(false)
@@ -32,7 +30,7 @@ export const useResourceStore = defineStore('resources', () => {
   async function fetchResources(subjectId) {
     loading.value = true
     try {
-      const res = await axios.get(`${API}/api/subjects/${subjectId}/resources`)
+      const res = await axios.get(`/api/subjects/${subjectId}/resources`)
       resources.value = res.data.resources
       currentSubject.value = res.data.subject
     } finally {

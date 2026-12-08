@@ -234,7 +234,6 @@ import {
   Pencil, Trash2, X
 } from 'lucide-vue-next'
 
-const API = import.meta.env.VITE_API_BASE_URL || ''
 const showToast = inject('showToast')
 
 // ── State ──────────────────────────────────────────────
@@ -259,7 +258,7 @@ const emailSentCount = computed(() => announcements.value.filter(a => a.email_se
 async function fetchAll() {
   try {
     loading.value = true
-    const res = await axios.get(`${API}/api/admin/announcements`)
+    const res = await axios.get('/api/admin/announcements')
     announcements.value = res.data.announcements
   } catch (e) {
     showToast('Failed to load announcements', 'error')
@@ -291,14 +290,14 @@ async function submitForm() {
   submitting.value = true
   try {
     if (isEditing.value) {
-      await axios.patch(`${API}/api/admin/announcements/${editingId.value}`, {
+      await axios.patch(`/api/admin/announcements/${editingId.value}`, {
         title: form.value.title,
         message: form.value.message,
         send_email: form.value.send_email,
       })
       showToast('Announcement updated', 'success')
     } else {
-      await axios.post(`${API}/api/admin/announcements`, form.value)
+      await axios.post('/api/admin/announcements', form.value)
       showToast('Announcement created' + (form.value.send_email ? ' — email blast started' : ''), 'success')
     }
     closeModal()
@@ -314,7 +313,7 @@ async function submitForm() {
 async function toggleActive(ann) {
   toggling.value = ann.id
   try {
-    await axios.patch(`${API}/api/admin/announcements/${ann.id}/toggle`)
+    await axios.patch(`/api/admin/announcements/${ann.id}/toggle`)
     showToast(ann.is_active ? 'Announcement deactivated' : 'Announcement activated', 'success')
     await fetchAll()
   } catch (e) {
@@ -328,7 +327,7 @@ async function toggleActive(ann) {
 async function sendEmail(ann) {
   emailing.value = ann.id
   try {
-    await axios.post(`${API}/api/admin/announcements/${ann.id}/send-email`)
+    await axios.post(`/api/admin/announcements/${ann.id}/send-email`)
     showToast('Email blast started in background', 'success')
   } catch (e) {
     showToast(e.response?.data?.error || 'Failed to send email', 'error')
@@ -345,7 +344,7 @@ function confirmDelete(ann) {
 async function executeDelete() {
   deleting.value = true
   try {
-    await axios.delete(`${API}/api/admin/announcements/${deleteTarget.value.id}`)
+    await axios.delete(`/api/admin/announcements/${deleteTarget.value.id}`)
     showToast('Announcement deleted', 'success')
     deleteTarget.value = null
     await fetchAll()

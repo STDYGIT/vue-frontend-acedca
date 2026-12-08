@@ -43,7 +43,6 @@
 import { ref, onMounted } from 'vue'
 import axios from 'axios'
 
-const API = import.meta.env.VITE_API_BASE_URL || ''
 const DISMISS_KEY = 'acedca_announcement_dismissed'
 
 const announcement = ref(null)
@@ -53,7 +52,7 @@ const emit = defineEmits(['banner-visible'])
 
 async function fetchActive() {
   try {
-    const res = await axios.get(`${API}/api/announcements/active`)
+    const res = await axios.get('/api/announcements/active')
     const data = res.data.announcement
 
     if (!data) {

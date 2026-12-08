@@ -2,8 +2,6 @@ import { defineStore } from 'pinia'
 import { ref, computed } from 'vue'
 import axios from 'axios'
 
-const API = import.meta.env.VITE_API_BASE_URL || ''
-
 export const useAuthStore = defineStore('auth', () => {
   const user = ref(null)
   const token = ref(localStorage.getItem('acedca_token') || null)
@@ -27,7 +25,7 @@ export const useAuthStore = defineStore('auth', () => {
   if (token.value) setAxiosAuth(token.value)
 
   async function login(googleCredential) {
-    const res = await axios.post(`${API}/api/auth/google`, { credential: googleCredential })
+    const res = await axios.post('/api/auth/google', { credential: googleCredential })
     token.value = res.data.token
     user.value = res.data.user
     localStorage.setItem('acedca_token', token.value)
@@ -41,7 +39,7 @@ export const useAuthStore = defineStore('auth', () => {
       return
     }
     try {
-      const res = await axios.get(`${API}/api/auth/me`)
+      const res = await axios.get('/api/auth/me')
       user.value = res.data.user
     } catch {
       logout()

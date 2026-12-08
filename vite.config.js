@@ -22,7 +22,7 @@ export default defineConfig(({ mode }) => {
       port: 5173,
       proxy: {
         '/api': {
-          target: env.VITE_BACKEND_SERVER_TARGET || 'http://localhost:5001/',
+          target: (env.VITE_BACKEND_SERVER_TARGET || 'http://localhost:5001/').trim(),
           changeOrigin: true,
           secure: false,
         // target: 'http://localhost:5001/',

@@ -2,8 +2,6 @@ import { defineStore } from 'pinia'
 import { ref, computed } from 'vue'
 import axios from 'axios'
 
-const API = import.meta.env.VITE_API_BASE_URL || ''
-
 export const useBookmarkStore = defineStore('bookmarks', () => {
   const bookmarks = ref([])
   const loading = ref(false)
@@ -18,7 +16,7 @@ export const useBookmarkStore = defineStore('bookmarks', () => {
   async function fetchBookmarks() {
     loading.value = true
     try {
-      const res = await axios.get(`${API}/api/bookmarks`)
+      const res = await axios.get('/api/bookmarks')
       bookmarks.value = res.data.bookmarks
     } finally {
       loading.value = false
@@ -35,7 +33,7 @@ export const useBookmarkStore = defineStore('bookmarks', () => {
     }
 
     try {
-      const res = await axios.post(`${API}/api/bookmarks`, { resource_id: resourceId })
+      const res = await axios.post('/api/bookmarks', { resource_id: resourceId })
       // Sync with server response
       if (res.data.bookmarked && res.data.bookmark) {
         const idx = bookmarks.value.findIndex(b => b.resource_id === resourceId)
