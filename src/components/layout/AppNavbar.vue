@@ -31,6 +31,7 @@
         <RouterLink to="/"        class="nav-link" active-class="active" exact>Home</RouterLink>
         <RouterLink to="/courses" class="nav-link" active-class="active">Courses</RouterLink>
         <RouterLink to="/syllabus" class="nav-link" active-class="active">Syllabus</RouterLink>
+        <RouterLink to="/insights" class="nav-link" active-class="active">Insights</RouterLink>
         <RouterLink to="/bookmarks" class="nav-link" active-class="active" v-if="auth.isLoggedIn">Bookmarks</RouterLink>
       </div>
 

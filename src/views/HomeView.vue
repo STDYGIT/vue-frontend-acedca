@@ -60,6 +60,11 @@
                 <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="margin-left:8px;"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
               </RouterLink>
             </div>
+            <div v-magnetic>
+              <RouterLink to="/insights" class="md-btn md-btn-tonal" style="margin-top: 10px; padding:12px 22px;font-size:14px;font-weight:700;">
+                Exam Insights
+              </RouterLink>
+            </div>
             <div v-magnetic v-if="!auth.isLoggedIn">
               <RouterLink to="/login" class="md-btn md-btn-outlined" style="margin-top: 10px; padding:12px 28px;font-size:14px;font-weight:700;">
                 <svg width="18" height="18" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" fill="#4285F4"/><path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"/><path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z" fill="#FBBC05"/><path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#EA4335"/></svg>
@@ -155,6 +160,48 @@
       </div>
     </section>
 
+    <!-- ═══════════ NEW FEATURE: EXAMINATION INSIGHTS ═══════════ -->
+    <section class="home-section home-container">
+      <div class="insights-spotlight md-card" v-glow>
+        <div class="insights-spotlight-left">
+          <div class="new-feature-badge">
+            <span class="live-dot"></span>
+            New Feature · AI Exam Intelligence
+          </div>
+          <h2 class="md-headline" style="font-size:28px; margin:10px 0 10px; line-height:1.2;">
+            Study smarter with Examination Insights
+          </h2>
+          <p class="md-label" style="font-size:14.5px; line-height:1.65; margin:0 0 18px; max-width:560px;">
+            We parse 2021–2025 university question papers into structured questions and map them to your syllabus—so you know which units carry the most marks, which topics repeat every year, and can generate printable mock papers in one click.
+          </p>
+          <div class="insights-cta-group">
+            <RouterLink to="/insights" class="md-btn md-btn-filled" style="padding:11px 22px; font-size:14px; font-weight:700;">
+              Explore Exam Insights →
+            </RouterLink>
+            <span class="insights-login-note">Sign in required for full subject analytics</span>
+          </div>
+        </div>
+
+        <div class="insights-spotlight-grid">
+          <div class="mini-insight-tile">
+            <div class="mini-tile-tag">01 · Unit Weightage</div>
+            <div class="mini-tile-title">Marks Distribution Charts</div>
+            <div class="mini-tile-desc">See exact % weightage &amp; avg marks per syllabus unit across past papers.</div>
+          </div>
+          <div class="mini-insight-tile">
+            <div class="mini-tile-tag">02 · Topic Radar</div>
+            <div class="mini-tile-title">Most Repeated Questions</div>
+            <div class="mini-tile-desc">Inspect concepts appearing across 3–5 years with direct links to source PDFs.</div>
+          </div>
+          <div class="mini-insight-tile">
+            <div class="mini-tile-tag">03 · Practice Builder</div>
+            <div class="mini-tile-title">Printable Mock Papers</div>
+            <div class="mini-tile-desc">Generate unit-balanced 30–100 mark papers from real PYQs and export as PDF.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <!-- ═══════════ QUOTE SECTION ═══════════ -->
     <section class="home-section home-container" style="text-align:center; padding: 40px 0;">
       <div style="font-family:'Space Grotesk', sans-serif; font-size: 24px; font-weight: 300; font-style: italic; color: var(--md-on-surface-variant); max-width: 700px; margin: 0 auto; opacity: 0.8;">
@@ -191,6 +238,7 @@
         <div style="display:flex;gap:20px;">
           <RouterLink to="/courses"  class="footer-link">Courses</RouterLink>
           <RouterLink to="/syllabus" class="footer-link">Syllabus</RouterLink>
+          <RouterLink to="/insights" class="footer-link">Exam Insights</RouterLink>
           <RouterLink v-if="!auth.isLoggedIn" to="/login" class="footer-link">Sign in</RouterLink>
         </div>
       </div>
@@ -684,6 +732,41 @@ body.theme-hub.light .ra-card:hover {
 .step-card { padding: 24px 20px; border-radius: 20px; }
 .step-num  { font-size: 13px; font-weight: 700; font-family: 'JetBrains Mono', monospace; color: var(--md-on-surface-variant); margin-bottom: 14px; letter-spacing: 0.04em; }
 .step-icon { margin-bottom: 14px; }
+
+/* ── Examination Insights Spotlight ──────────────────── */
+.insights-spotlight {
+  padding: 28px;
+  border-radius: 24px;
+  background: linear-gradient(135deg, rgba(79,70,229,0.12), rgba(124,58,237,0.06)), var(--md-surface-container);
+  border: 1px solid rgba(var(--md-primary-rgb), 0.25);
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  gap: 24px;
+  align-items: center;
+}
+@media (max-width: 900px) {
+  .insights-spotlight { grid-template-columns: 1fr; padding: 22px; }
+}
+.new-feature-badge {
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 5px 12px; border-radius: 99px;
+  font-size: 11px; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase;
+  background: rgba(var(--md-primary-rgb), 0.14); color: var(--md-primary);
+}
+.insights-cta-group { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; }
+.insights-login-note { font-size: 12px; color: var(--md-on-surface-variant); }
+.insights-spotlight-grid { display: flex; flex-direction: column; gap: 10px; }
+.mini-insight-tile {
+  padding: 14px 16px; border-radius: 14px;
+  background: var(--md-surface-container-low);
+  border: 1px solid rgba(var(--md-outline-rgb), 0.16);
+}
+.mini-tile-tag {
+  font-family: 'JetBrains Mono', monospace; font-size: 11px; font-weight: 700;
+  color: var(--md-primary); margin-bottom: 3px;
+}
+.mini-tile-title { font-size: 14px; font-weight: 700; color: var(--md-on-surface); }
+.mini-tile-desc { font-size: 12px; color: var(--md-on-surface-variant); margin-top: 2px; line-height: 1.45; }
 
 /* ── Footer ──────────────────────────────────────────── */
 .home-footer { border-top: 0.5px solid var(--md-outline-variant); background: var(--md-surface); position: relative; z-index: 1; }

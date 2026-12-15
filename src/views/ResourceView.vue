@@ -56,8 +56,14 @@
 
     <!-- ── Main Content Area ────────────────────────── -->
     <div class="md-container content-root" style="padding-bottom: 80px;">
+      <!-- Exam Insights / Topic Weightage Tab -->
+      <ExamInsightsPanel
+        v-if="store.filters.type === 'insights'"
+        :subject-id="route.params.subjectId"
+      />
+
       <!-- Loading skeletons -->
-      <div v-if="store.loading" class="resource-grid">
+      <div v-else-if="store.loading" class="resource-grid">
         <div v-for="i in 6" :key="i" class="md-skeleton" style="height: 120px; border-radius: 16px;"></div>
       </div>
 
@@ -95,6 +101,7 @@ import { useBookmarkStore } from '@/stores/bookmarks'
 import { useAuthStore } from '@/stores/auth'
 import AppBreadcrumb from '@/components/layout/AppBreadcrumb.vue'
 import ResourceCard from '@/components/ResourceCard.vue'
+import ExamInsightsPanel from '@/components/ExamInsightsPanel.vue'
 
 const route     = useRoute()
 const store     = useResourceStore()
@@ -135,7 +142,8 @@ const filterTabs = computed(() => [
   { label: 'Books',    value: 'book',     count: typeCounts.value.book },
   { label: 'Videos',   value: 'video',    count: typeCounts.value.video },
   { label: 'Syllabus', value: 'syllabus', count: typeCounts.value.syllabus },
-].filter(t => t.value === 'all' || t.count > 0))
+  ...(typeCounts.value.pyq > 0 ? [{ label: 'Exam Insights', value: 'insights', count: null }] : []),
+].filter(t => t.value === 'all' || t.value === 'insights' || t.count > 0))
 
 async function switchTab(val) {
   store.setFilter('type', val)

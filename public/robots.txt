@@ -5,4 +5,4 @@ Allow: /
 Disallow: /admin/
 Disallow: /admin/*
 
-Sitemap: https://acedca.in/sitemap.xml
+Sitemap: https://acedca.dev-gera.tech/sitemap.xml

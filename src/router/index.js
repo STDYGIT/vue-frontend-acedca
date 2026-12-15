@@ -39,6 +39,12 @@ const routes = [
     meta: { title: 'Syllabus — AcedCA' },
   },
   {
+    path: '/insights/:subjectId?',
+    name: 'insights',
+    component: () => import('@/views/ExamInsightsView.vue'),
+    meta: { title: 'Exam Insights — AcedCA' },
+  },
+  {
     path: '/login',
     name: 'login',
     component: () => import('@/views/LoginView.vue'),
