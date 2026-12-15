@@ -206,12 +206,12 @@ const subjectIconString = computed(() => {
 
 /* ── Subject Identity Card ──────────────────────────── */
 .subject-identity-card {
-  height: 84px;
+  min-height: 84px;
+  padding: 14px 0;
   background: var(--md-surface-container);
   border-bottom: 1px solid rgba(var(--md-outline-rgb), 0.08);
   display: flex;
   align-items: center;
-  overflow: hidden;
 }
 
 .identity-content {
@@ -238,11 +238,11 @@ const subjectIconString = computed(() => {
 .subject-details { flex: 1; min-width: 0; }
 .subject-name {
   font-size: 18px; font-weight: 700; color: var(--md-on-surface);
-  white-space: nowrap; overflow: hidden; text-overflow: ellipsis; line-height: 1.2;
+  line-height: 1.3; overflow-wrap: break-word;
 }
 .subject-meta {
   font-size: 12px; color: var(--md-on-surface-variant);
-  display: flex; align-items: center; margin-top: 4px;
+  display: flex; flex-wrap: wrap; align-items: center; gap: 2px 0; margin-top: 4px;
 }
 .meta-dot { margin: 0 8px; opacity: 0.4; }
 .meta-highlight { color: var(--md-primary); font-weight: 600; }
@@ -300,8 +300,9 @@ const subjectIconString = computed(() => {
 
 @media (max-width: 768px) {
   .subject-name { font-size: 16px; }
-  .subject-identity-card { height: 72px; }
-  .identity-content, .filter-content, .content-root { padding: 0 16px; }
+  .subject-identity-card { min-height: 72px; padding: 12px 0; }
+  .identity-content, .filter-content { padding: 0 16px; }
+  .content-root { padding: 18px 16px 80px; }
   .mobile-sticky-header { top: 52px; }
 }
 
